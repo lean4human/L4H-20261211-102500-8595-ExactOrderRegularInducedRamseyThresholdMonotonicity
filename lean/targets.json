@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-102500-8595-ExactOrderRegularInducedRamseyThresholdMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $k$, let $N_k$ be the least positive integer $n$ such that every undirected simple graph on $n$ vertices contains a regular induced subgraph on exactly $k$ vertices.\n\nIs it true that $N_k \\le N_{k+1}$ for every integer $k \\ge 1$?",
+          "title": "Monotonicity of Ramsey thresholds for regular induced subgraphs of exact order",
+          "value": "Determine whether increasing the required order of a regular induced subgraph by one can ever lower the least graph order at which such a subgraph is guaranteed."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，令 $N_k$ 为满足以下条件的最小正整数 $n$：每个有 $n$ 个顶点的无向简单图都含有一个恰有 $k$ 个顶点的正则诱导子图。\n\n是否对每个整数 $k \\ge 1$ 都有 $N_k \\le N_{k+1}$？",
+          "title": "恰好阶正则诱导子图的拉姆齐阈值单调性",
+          "value": "判断将所要求的正则诱导子图阶数增加一时，保证存在该子图所需的最小图阶是否可能下降。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul W. Dyson",
+          "Brendan D. McKay"
+        ],
+        "locator": "Section One, page two, the third numbered question, immediately after the comparison of the exact-order and at-least-order thresholds. The exact-order threshold is defined on page one of the same section.",
+        "path": "README.md",
+        "prior_credit": "Dyson and McKay pose the monotonicity question. They credit S. Fajtlowicz, T. McColgan, T. Reid and W. Staton with the preceding small-order values and bounds.",
+        "revision": "4ff172737e2bae7f869d2f4180ec3b909ecf7557",
+        "sha256": "1066425f925381e85ecc979976619b18ac10cb388304773d6e26ad03a46979ce"
+      },
+      "state": "preparing",
+      "target_digest": "e6abb48b2bea999fee7cfa7a55521f9fa5902a68023490d7eae414df550710a0"
+    }
+  }
 }
