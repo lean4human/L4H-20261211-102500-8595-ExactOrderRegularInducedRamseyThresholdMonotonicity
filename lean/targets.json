@@ -24,6 +24,30 @@
           "value": "判断将所要求的正则诱导子图阶数增加一时，保证存在该子图所需的最小图阶是否可能下降。"
         }
       },
+      "review": {
+        "boundary_cases": "The first positive index is one. An order smaller than the requested size cannot qualify. Equality of adjacent thresholds, common degree zero, and disconnected regular induced subgraphs are allowed.",
+        "correspondence": {
+          "conclusion": "For every positive index, the exact-order threshold at that index is at most the exact-order threshold at its successor.",
+          "correspondence": "Relabeling every graph of the given finite order on Fin n preserves the witness property. The minimum and the natural-number infimum agree by nonemptiness, and the universal comparison has the same direction and domain.",
+          "definitions": "Page one defines the threshold as the minimum positive graph order with an empty avoidance class. The Lean definition expresses the equivalent all-graphs witness property with exact selected cardinality and equal induced neighbor counts.",
+          "hypotheses": "The source requires positive order parameters and undirected simple finite graphs. The finite selected set induces a graph of exactly the requested order with a common degree that may be zero.",
+          "reviewer": "site-review-q2CEYKI5XSQ9wZMlWVuAQ3BWXPHNoxcJBEdcpJ1KXJ4",
+          "scope": "The whole independent question in the cited preprint is reviewed, including its opening definitions and the frozen explanatory assumptions. The other questions and the later restricted graph-class result have separate source locations and targets.",
+          "source_statement": "Section One, page two, question three asks whether the exact-order threshold is nondecreasing from each positive index to its successor."
+        },
+        "dependencies": "The supplied file defines one proposition using Mathlib's SimpleGraph, Finset, Nat.card and natural-number infimum. No external solution theorem is assumed or required by the target definition.",
+        "domains": "Positive natural indices and positive graph orders, all simple undirected graphs on the finite vertex type, finite selected sets of the exact prescribed size, and natural neighbor counts.",
+        "evidence": {
+          "audit_sha256": "c736146481fa5905d53daaa30ca6e46729d9094bcbe87cb06fbc8a119f4284ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "173dba60135995fd150024ca6eee6fbd817c168e0d3b73d855fd3202ad14e058"
+        },
+        "nonvacuity": "Ramsey's theorem provides a homogeneous set of the required size in every graph at a sufficiently large positive order. Hence every threshold used in the question is the minimum of a nonempty set of positive naturals.",
+        "preparer": "site-publication-4ff172737e2bae7f869d2f4180ec3b909ecf7557",
+        "reviewer": "site-review-q2CEYKI5XSQ9wZMlWVuAQ3BWXPHNoxcJBEdcpJ1KXJ4",
+        "source_sha256": "1066425f925381e85ecc979976619b18ac10cb388304773d6e26ad03a46979ce",
+        "target_digest": "e6abb48b2bea999fee7cfa7a55521f9fa5902a68023490d7eae414df550710a0"
+      },
       "source": {
         "authors": [
           "Paul W. Dyson",
@@ -35,7 +59,7 @@
         "revision": "4ff172737e2bae7f869d2f4180ec3b909ecf7557",
         "sha256": "1066425f925381e85ecc979976619b18ac10cb388304773d6e26ad03a46979ce"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e6abb48b2bea999fee7cfa7a55521f9fa5902a68023490d7eae414df550710a0"
     }
   }
