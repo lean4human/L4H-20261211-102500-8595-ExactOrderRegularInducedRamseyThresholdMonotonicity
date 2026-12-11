@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural-number order zero is excluded by the defining predicate. When the graph order is smaller than the requested positive order, the required finite set cannot exist, exactly as in the source.",
+      "clause": "threshold-definition",
+      "conclusion": "An order belongs to the defining set precisely when every graph of that order contains a regular induced subgraph of the required exact order. The infimum returns the least such order.",
+      "definitions": "The natural-number infimum of the qualifying positive graph orders implements the source minimum. The vertex type Fin n represents every graph of order n up to relabeling, and the finite selected set has exactly the required cardinality.",
+      "dependencies": "The source definition on page one uses the emptiness of the avoidance class. Negating existence of an avoiding graph yields the all-graphs witness predicate, and transport along a bijection of a finite vertex set with Fin n preserves adjacency and induced cardinalities.",
+      "hypotheses": "The paper restricts all graphs to undirected simple graphs and both order parameters to positive integers. SimpleGraph provides the loopless symmetric adjacency relation and the threshold set explicitly requires positive graph order.",
+      "nonvacuity": "For each positive requested order the diagonal Ramsey number supplies a positive graph order at which a clique or independent set of the required size exists in every graph. Both witnesses are regular, making the set nonempty and its natural-number infimum its minimum.",
+      "quantifiers": "For each positive requested order, the source takes the least positive graph order at which every graph admits a witness. The Lean threshold set quantifies over every graph separately and permits witnesses depending on that graph.",
+      "scope_and_credit": "This is the exact-order parameter defined in the opening of Dyson and McKay's preprint. The definition of the at-least-order threshold is distinct and is not used as a replacement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree count includes neighbors only inside the selected set. Isolated vertices have zero count and the ambient graph can have any edges involving vertices outside the selected set.",
+      "clause": "induced-regularity",
+      "conclusion": "All selected vertices have the same induced neighbor count, which is equivalent to the induced graph being regular under the standard graph-theoretic definition.",
+      "definitions": "The subtype of vertices adjacent to the chosen vertex and contained in the selected set is exactly the induced neighbor set. Nat.card counts that finite subtype, since its ambient type is Fin n.",
+      "dependencies": "The count uses membership in the selected finite vertex set and adjacency in the original graph. Induction here means taking the graph on that subset with all inherited edges, which is exactly what the count records.",
+      "hypotheses": "The surrounding witness has exact cardinality and the ambient graph is simple and undirected. These properties supply the conditions implicit in the paper's regular induced subgraph setup.",
+      "nonvacuity": "For positive requested order, the cardinality constraint forces the selected set to be nonempty, so the equal-degree assertion cannot hold solely by quantifying over an empty set.",
+      "quantifiers": "For each selected set in a fixed graph there exists one common natural degree such that every selected vertex has that many neighbors among the selected vertices. The degree is chosen outside the universal vertex quantifier.",
+      "scope_and_credit": "The equivalence gives the usual meaning of the regular induced subgraph used throughout the paper. No additional restriction from the later constructions in Section Four enters this predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons and independent sets have degree zero, and disconnected unions of regular components of a common degree satisfy the same count condition.",
+      "clause": "degree-and-connectivity",
+      "conclusion": "Any selected set with common induced degree qualifies, including independent sets and disconnected regular induced subgraphs of the required size.",
+      "definitions": "The natural common degree includes zero and the induced neighbor count is determined entirely by the selected vertices and inherited adjacency.",
+      "dependencies": "The standard definition of regularity is degree equality at all vertices, and the source itself uses disconnected unions in its explicit constructions. Neither connectivity nor a strictly positive degree is required.",
+      "hypotheses": "The source stipulates undirected simple graphs and regularity with exact positive order. The target has no positivity guard on the degree and no connectedness predicate.",
+      "nonvacuity": "Allowing degree zero is necessary for independent sets to supply Ramsey witnesses. Positive selected-set cardinality prevents the empty-set case from affecting the proposition.",
+      "quantifiers": "One common natural degree is existentially quantified for each graph and selected set, with a universal assertion only over selected vertices. There is no quantifier over paths or connected components.",
+      "scope_and_credit": "The frozen assumptions faithfully clarify the paper's usual graph-theoretic convention and do not impose an extra restriction on Q3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a requested order of one, a singleton at graph order one supplies a witness. For larger positive orders the Ramsey witness argument still supplies finiteness without a connectivity or positive-degree requirement.",
+      "clause": "finite-threshold",
+      "conclusion": "A homogeneous set induces either a clique or an edgeless graph. In both cases all selected vertices have the same induced degree, so the threshold exists and is finite as stated in the source.",
+      "definitions": "The natural-number infimum of a nonempty set of positive natural numbers agrees with its least element. The paper defines its threshold by precisely that least element.",
+      "dependencies": "The nonemptiness reasoning is a mathematical justification for interpreting sInf as the paper's minimum. The submitted target needs only its Mathlib definitions and contains no extra axiom or assumed solution to Q3.",
+      "hypotheses": "Finite simple undirected graphs satisfy the diagonal Ramsey theorem, yielding a homogeneous vertex set of the requested order at sufficiently large graph order.",
+      "nonvacuity": "The source explicitly invokes Ramsey's theorem before defining the thresholds. Thus the qualifying set cannot be empty for any index used in Q3 and the natural infimum does not introduce a spurious default value.",
+      "quantifiers": "For every positive requested order, at least one positive graph order belongs to the qualifying set. The universal proposition only invokes the infimum at positive indices and their positive successors.",
+      "scope_and_credit": "The finiteness claim is part of the authors' introductory setup on page one. It establishes that the quantity is defined, without resolving the neighboring-index monotonicity question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison starts at one, so zero is excluded, and equality of successive threshold values is allowed. The proposition is about neighboring indices across all positive orders.",
+      "clause": "q3-monotonicity",
+      "conclusion": "The source question asks if the threshold at the present index is less than or equal to the threshold at the next index. The target asserts that same universal inequality and permits its proof or negation.",
+      "definitions": "Both terms denote the same exact-order threshold function, applied to the current positive requested order and to its successor. The successor appears inside the right-hand function argument.",
+      "dependencies": "The final comparison uses the let-bound exactThreshold definition directly. The known small-order values and the monotonicity of the at-least-order parameter do not settle the all-index claim.",
+      "hypotheses": "The only extra domain guard in the final proposition is the positive requested order. The graph assumptions and exact regularity condition are embedded in the threshold definition.",
+      "nonvacuity": "Both thresholds exist by the Ramsey theorem argument in the opening of the paper, so the comparison uses two genuine minimum values rather than empty-set defaults.",
+      "quantifiers": "The paper asks about every integer index at least one. Lean quantifies over natural numbers with an explicit positivity implication, which covers exactly the same integer domain.",
+      "scope_and_credit": "Page two explicitly lists Q3 after attributing previous small-order values to Fajtlowicz and colleagues and immediately before Q4. Dyson and McKay pose this independently numbered question, distinct from the restricted optimality assertion on page twelve.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "173dba60135995fd150024ca6eee6fbd817c168e0d3b73d855fd3202ad14e058",
+  "repository": "lean4human/L4H-20261211-102500-8595-ExactOrderRegularInducedRamseyThresholdMonotonicity",
+  "reviewer_operation": "site-review-q2CEYKI5XSQ9wZMlWVuAQ3BWXPHNoxcJBEdcpJ1KXJ4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen English statement and assumptions have been anchored to the target in five clauses. The original paper on pages one and two establishes exactly the graph universe, threshold existence and minimum definition, and the independent neighboring-index question. The decoded Chinese statement and assumptions have the same mathematical constraints and direction. The original paper and the frozen file contain no additional hypothesis or subquestion within this target, and the saved references accurately distinguish the open question from earlier partial results.",
+  "source_digest": "1066425f925381e85ecc979976619b18ac10cb388304773d6e26ad03a46979ce",
+  "target_id": "proposition"
+}

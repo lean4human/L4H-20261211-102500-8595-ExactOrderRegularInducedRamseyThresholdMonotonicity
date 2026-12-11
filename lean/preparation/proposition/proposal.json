@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $k$, let $N_k$ be the least positive integer $n$ such that every undirected simple graph on $n$ vertices contains a regular induced subgraph on exactly $k$ vertices.",
+      "id": "threshold-definition",
+      "lean_fragment": "let exactThreshold (k : ℕ) : ℕ :=\n    sInf {n : ℕ | 1 ≤ n ∧\n      ∀ G : SimpleGraph (Fin n),\n        ∃ S : Finset (Fin n), S.card = k ∧\n          ∃ d : ℕ, ∀ v ∈ S,\n            Nat.card {w : Fin n // w ∈ S ∧ G.Adj v w} = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $S$ induces a regular subgraph if every vertex of $S$ has the same number of neighbors in $S$.",
+      "id": "induced-regularity",
+      "lean_fragment": "∃ d : ℕ, ∀ v ∈ S,\n            Nat.card {w : Fin n // w ∈ S ∧ G.Adj v w} = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The common degree may be zero, and the induced subgraph may be disconnected.",
+      "id": "degree-and-connectivity",
+      "lean_fragment": "∃ S : Finset (Fin n), S.card = k ∧\n          ∃ d : ℕ, ∀ v ∈ S,\n            Nat.card {w : Fin n // w ∈ S ∧ G.Adj v w} = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Ramsey's theorem ensures that each $N_k$ is finite.",
+      "id": "finite-threshold",
+      "lean_fragment": "sInf {n : ℕ | 1 ≤ n ∧\n      ∀ G : SimpleGraph (Fin n),\n        ∃ S : Finset (Fin n), S.card = k ∧\n          ∃ d : ℕ, ∀ v ∈ S,\n            Nat.card {w : Fin n // w ∈ S ∧ G.Adj v w} = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that $N_k \\le N_{k+1}$ for every integer $k \\ge 1$?",
+      "id": "q3-monotonicity",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → exactThreshold k ≤ exactThreshold (k + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ff172737e2bae7f869d2f4180ec3b909ecf7557",
+  "reading": {
+    "en": {
+      "contribution": "This registration faithfully expresses the third numbered question as a universal proposition, retaining the graph class, positive integer ranges, exact induced order, common degree, and nondecreasing threshold comparison.",
+      "credit": "Paul W. Dyson and Brendan D. McKay pose this question in the cited version. They credit S. Fajtlowicz, T. McColgan, T. Reid and W. Staton with the preceding small-order values and bounds.",
+      "motivation": "The paper compares two ways to guarantee regular induced subgraphs. The authors ask whether the least graph order guaranteeing an exact-order regular induced subgraph can decrease when the required order increases by one.",
+      "statement": "For each positive integer $k$, let $N_k$ be the least positive integer $n$ such that every undirected simple graph on $n$ vertices contains a regular induced subgraph on exactly $k$ vertices.\n\nIs it true that $N_k \\le N_{k+1}$ for every integer $k \\ge 1$?",
+      "title": "Monotonicity of Ramsey thresholds for regular induced subgraphs of exact order"
+    },
+    "zh": {
+      "contribution": "本次登记忠实表达论文第三个编号问题对应的全称命题，保留无向简单图范围、正整数条件、诱导子图恰好阶数、共同度数及阈值的非递减比较。",
+      "credit": "该问题由 Paul W. Dyson 与 Brendan D. McKay 在所引版本中提出。论文将前述小阶数值与下界归功于 S. Fajtlowicz、T. McColgan、T. Reid 和 W. Staton。",
+      "motivation": "论文比较两种保证存在正则诱导子图的阈值。作者询问，当要求的恰好阶数增加一时，保证存在相应正则诱导子图的最小图阶是否可能下降。",
+      "statement": "对每个正整数 $k$，令 $N_k$ 为满足以下条件的最小正整数 $n$：每个有 $n$ 个顶点的无向简单图都含有一个恰有 $k$ 个顶点的正则诱导子图。\n\n是否对每个整数 $k \\ge 1$ 都有 $N_k \\le N_{k+1}$？",
+      "title": "恰好阶正则诱导子图的拉姆齐阈值单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-102500-8595-ExactOrderRegularInducedRamseyThresholdMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The first positive index is one. An order smaller than the requested size cannot qualify. Equality of adjacent thresholds, common degree zero, and disconnected regular induced subgraphs are allowed.",
+    "correspondence": {
+      "conclusion": "For every positive index, the exact-order threshold at that index is at most the exact-order threshold at its successor.",
+      "correspondence": "Relabeling every graph of the given finite order on Fin n preserves the witness property. The minimum and the natural-number infimum agree by nonemptiness, and the universal comparison has the same direction and domain.",
+      "definitions": "Page one defines the threshold as the minimum positive graph order with an empty avoidance class. The Lean definition expresses the equivalent all-graphs witness property with exact selected cardinality and equal induced neighbor counts.",
+      "hypotheses": "The source requires positive order parameters and undirected simple finite graphs. The finite selected set induces a graph of exactly the requested order with a common degree that may be zero.",
+      "reviewer": "site-review-q2CEYKI5XSQ9wZMlWVuAQ3BWXPHNoxcJBEdcpJ1KXJ4",
+      "scope": "The whole independent question in the cited preprint is reviewed, including its opening definitions and the frozen explanatory assumptions. The other questions and the later restricted graph-class result have separate source locations and targets.",
+      "source_statement": "Section One, page two, question three asks whether the exact-order threshold is nondecreasing from each positive index to its successor."
+    },
+    "dependencies": "The supplied file defines one proposition using Mathlib's SimpleGraph, Finset, Nat.card and natural-number infimum. No external solution theorem is assumed or required by the target definition.",
+    "domains": "Positive natural indices and positive graph orders, all simple undirected graphs on the finite vertex type, finite selected sets of the exact prescribed size, and natural neighbor counts.",
+    "nonvacuity": "Ramsey's theorem provides a homogeneous set of the required size in every graph at a sufficiently large positive order. Hence every threshold used in the question is the minimum of a nonempty set of positive naturals.",
+    "preparer": "site-publication-4ff172737e2bae7f869d2f4180ec3b909ecf7557",
+    "reviewer": "site-review-q2CEYKI5XSQ9wZMlWVuAQ3BWXPHNoxcJBEdcpJ1KXJ4",
+    "source_sha256": "1066425f925381e85ecc979976619b18ac10cb388304773d6e26ad03a46979ce",
+    "target_digest": "e6abb48b2bea999fee7cfa7a55521f9fa5902a68023490d7eae414df550710a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul W. Dyson",
+      "Brendan D. McKay"
+    ],
+    "locator": "Section One, page two, the third numbered question, immediately after the comparison of the exact-order and at-least-order thresholds. The exact-order threshold is defined on page one of the same section.",
+    "path": "README.md",
+    "prior_credit": "Dyson and McKay pose the monotonicity question. They credit S. Fajtlowicz, T. McColgan, T. Reid and W. Staton with the preceding small-order values and bounds.",
+    "revision": "4ff172737e2bae7f869d2f4180ec3b909ecf7557",
+    "sha256": "1066425f925381e85ecc979976619b18ac10cb388304773d6e26ad03a46979ce"
+  },
+  "source_digest": "1066425f925381e85ecc979976619b18ac10cb388304773d6e26ad03a46979ce",
+  "sources": {
+    "README.md": {
+      "sha256": "1066425f925381e85ecc979976619b18ac10cb388304773d6e26ad03a46979ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let exactThreshold (k : ℕ) : ℕ :=\n    sInf {n : ℕ | 1 ≤ n ∧\n      ∀ G : SimpleGraph (Fin n),\n        ∃ S : Finset (Fin n), S.card = k ∧\n          ∃ d : ℕ, ∀ v ∈ S,\n            Nat.card {w : Fin n // w ∈ S ∧ G.Adj v w} = d}\n  ∀ k : ℕ, 1 ≤ k → exactThreshold k ≤ exactThreshold (k + 1)\n",
+    "state": "preparing",
+    "target_digest": "e6abb48b2bea999fee7cfa7a55521f9fa5902a68023490d7eae414df550710a0"
+  },
+  "target_id": "proposition"
+}
